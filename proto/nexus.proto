@@ -1,0 +1,121 @@
+syntax = "proto3";
+
+package nexus.v1;
+
+enum WorkerStatus {
+  WORKER_STATUS_UNSPECIFIED = 0;
+  WORKER_STATUS_ONLINE = 1;
+  WORKER_STATUS_OFFLINE = 2;
+}
+
+message WorkerRegistration {
+  string worker_id = 1;
+  string hostname = 2;
+  string os_name = 3;
+  string os_version = 4;
+  string cpu_brand = 5;
+  uint32 cpu_cores = 6;
+  uint64 total_memory_mb = 7;
+  uint64 available_memory_mb = 8;
+  string architecture = 9;
+  bool docker_available = 10;
+  string agent_version = 11;
+  string network_address = 12;
+  repeated string supported_runtimes = 13;
+}
+
+message WorkerRegistrationResponse {
+  bool accepted = 1;
+  string message = 2;
+  uint64 heartbeat_interval_secs = 3;
+}
+
+message Heartbeat {
+  string worker_id = 1;
+  WorkerStatus status = 2;
+  uint64 available_memory_mb = 3;
+  float cpu_usage_percent = 4;
+  uint64 timestamp_unix_ms = 5;
+  uint64 disk_free_mb = 6;
+  uint32 active_jobs = 7;
+  uint32 active_containers = 8;
+  double network_mbps = 9;
+}
+
+message HeartbeatResponse {
+  bool acknowledged = 1;
+  string message = 2;
+}
+
+message WorkerSubscribeRequest {
+  string worker_id = 1;
+}
+
+message JobOffer {
+  string assignment_id = 1;
+  string job_id = 2;
+  string workload_id = 3;
+  string job_name = 4;
+  uint32 priority = 5;
+  uint32 cpu_cores_required = 6;
+  uint64 ram_mb_required = 7;
+  string worker_id = 8;
+}
+
+message JobOfferResponse {
+  string assignment_id = 1;
+  string job_id = 2;
+  string worker_id = 3;
+  bool accepted = 4;
+  string reason = 5;
+}
+
+message JobAssignment {
+  string assignment_id = 1;
+  string job_id = 2;
+  string workload_id = 3;
+  string job_name = 4;
+  uint32 priority = 5;
+  uint32 cpu_cores_required = 6;
+  uint64 ram_mb_required = 7;
+  string worker_id = 8;
+}
+
+message JobAcknowledgement {
+  string assignment_id = 1;
+  string job_id = 2;
+  string worker_id = 3;
+  bool acknowledged = 4;
+  string message = 5;
+}
+
+message MasterJobDirective {
+  oneof directive {
+    JobOffer offer = 1;
+    JobAssignment assignment = 2;
+  }
+}
+
+message AckResponse {
+  bool ok = 1;
+  string message = 2;
+}
+
+message JobExecutionStatusUpdate {
+  string job_id = 1;
+  string worker_id = 2;
+  string container_id = 3;
+  string status = 4;
+  int64 exit_code = 5;
+  uint64 duration_ms = 6;
+  string message = 7;
+}
+
+service NexusControl {
+  rpc RegisterWorker(WorkerRegistration) returns (WorkerRegistrationResponse);
+  rpc SendHeartbeat(Heartbeat) returns (HeartbeatResponse);
+  rpc SubscribeAssignments(WorkerSubscribeRequest) returns (stream MasterJobDirective);
+  rpc RespondJobOffer(JobOfferResponse) returns (AckResponse);
+  rpc AcknowledgeJobAssignment(JobAcknowledgement) returns (AckResponse);
+  rpc ReportJobStatus(JobExecutionStatusUpdate) returns (AckResponse);
+}

@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/nexus-proto",
+    "crates/nexus-transfer",
+    "crates/nexus-container-runtime",
+    "crates/nexus-scheduler",
+    "crates/nexus-simulator",
+    "crates/nexus-master",
+    "crates/nexus-worker",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+
+[workspace.dependencies]
+tokio = { version = "1.40", features = ["full"] }
+tonic = "0.12"
+prost = "0.13"
+tonic-build = "0.12"
+protoc-bin-vendored = "3.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+hex = "0.4"
+bollard = "0.18"
+async-trait = "0.1"
+futures-util = "0.3"
+sysinfo = "0.32"
+clap = { version = "4.5", features = ["derive", "env"] }
+uuid = { version = "1.10", features = ["v4"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+chrono = { version = "0.4", features = ["serde"] }

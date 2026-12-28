@@ -1,0 +1,85 @@
+[
+  {
+    "seed": 42,
+    "nn": {
+      "mae": 0.166421,
+      "mse": 0.064307,
+      "mean_actual_j": 0.219356,
+      "mean_regret": 0.110692,
+      "oracle_match_acc": 0.7077
+    },
+    "ridge": {
+      "mae": 0.227005,
+      "mse": 0.075776,
+      "mean_actual_j": 0.185987,
+      "mean_regret": 0.077323,
+      "oracle_match_acc": 0.7846
+    },
+    "uniq_acc": 0.5806,
+    "tied_acc": 0.8235,
+    "sel_dist": {
+      "min-min": 14,
+      "heft": 6,
+      "max-min": 18,
+      "fcfs": 18,
+      "round-robin": 9
+    },
+    "duration_s": 8.064,
+    "vram_mb": 17.35
+  },
+  {
+    "seed": 123,
+    "nn": {
+      "mae": 0.169788,
+      "mse": 0.063779,
+      "mean_actual_j": 0.219669,
+      "mean_regret": 0.111005,
+      "oracle_match_acc": 0.7385
+    },
+    "ridge": {
+      "mae": 0.227005,
+      "mse": 0.075776,
+      "mean_actual_j": 0.185987,
+      "mean_regret": 0.077323,
+      "oracle_match_acc": 0.7846
+    },
+    "uniq_acc": 0.5806,
+    "tied_acc": 0.8824,
+    "sel_dist": {
+      "max-min": 7,
+      "round-robin": 15,
+      "min-min": 21,
+      "fcfs": 20,
+      "heft": 2
+    },
+    "duration_s": 7.04,
+    "vram_mb": 17.35
+  },
+  {
+    "seed": 2026,
+    "nn": {
+      "mae": 0.163971,
+      "mse": 0.0617,
+      "mean_actual_j": 0.206959,
+      "mean_regret": 0.098295,
+      "oracle_match_acc": 0.7231
+    },
+    "ridge": {
+      "mae": 0.227005,
+      "mse": 0.075776,
+      "mean_actual_j": 0.185987,
+      "mean_regret": 0.077323,
+      "oracle_match_acc": 0.7846
+    },
+    "uniq_acc": 0.6452,
+    "tied_acc": 0.7941,
+    "sel_dist": {
+      "min-min": 15,
+      "fcfs": 20,
+      "round-robin": 20,
+      "max-min": 10
+    },
+    "duration_s": 4.456,
+    "vram_mb": 17.35
+  }
+]

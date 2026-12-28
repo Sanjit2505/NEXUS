@@ -1,0 +1,11 @@
+{
+  "test_accuracy": 0.93,
+  "test_samples": 300,
+  "algorithms": [
+    "fcfs",
+    "round-robin",
+    "min-min",
+    "max-min",
+    "heft"
+  ]
+}

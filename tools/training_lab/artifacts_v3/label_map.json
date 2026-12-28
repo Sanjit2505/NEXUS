@@ -1,0 +1,16 @@
+{
+  "algorithms": [
+    "fcfs",
+    "round-robin",
+    "min-min",
+    "max-min",
+    "heft"
+  ],
+  "label_map": {
+    "fcfs": 0,
+    "round-robin": 1,
+    "min-min": 2,
+    "max-min": 3,
+    "heft": 4
+  }
+}

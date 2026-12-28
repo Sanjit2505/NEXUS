@@ -1,0 +1,195 @@
+{
+  "fixed_holdout": {
+    "fcfs": {
+      "mae": 0.599073,
+      "mse": 0.617397,
+      "mean_actual_j": 0.322903,
+      "mean_regret": 0.223855,
+      "oracle_match_acc": 0.5972,
+      "unique_acc": 0.4348,
+      "tied_acc": 0.8846,
+      "sel_dist": {
+        "fcfs": 72
+      }
+    },
+    "round-robin": {
+      "mae": 0.599073,
+      "mse": 0.632381,
+      "mean_actual_j": 0.360365,
+      "mean_regret": 0.261316,
+      "oracle_match_acc": 0.4583,
+      "unique_acc": 0.2174,
+      "tied_acc": 0.8846,
+      "sel_dist": {
+        "round-robin": 72
+      }
+    },
+    "min-min": {
+      "mae": 0.599073,
+      "mse": 0.657519,
+      "mean_actual_j": 0.423208,
+      "mean_regret": 0.324159,
+      "oracle_match_acc": 0.4583,
+      "unique_acc": 0.1739,
+      "tied_acc": 0.9615,
+      "sel_dist": {
+        "min-min": 72
+      }
+    },
+    "max-min": {
+      "mae": 0.599073,
+      "mse": 0.647798,
+      "mean_actual_j": 0.398907,
+      "mean_regret": 0.299858,
+      "oracle_match_acc": 0.4444,
+      "unique_acc": 0.1522,
+      "tied_acc": 0.9615,
+      "sel_dist": {
+        "max-min": 72
+      }
+    },
+    "heft": {
+      "mae": 0.599073,
+      "mse": 0.684228,
+      "mean_actual_j": 0.489982,
+      "mean_regret": 0.390933,
+      "oracle_match_acc": 0.3333,
+      "unique_acc": 0.0217,
+      "tied_acc": 0.8846,
+      "sel_dist": {
+        "heft": 72
+      }
+    }
+  },
+  "ridge_holdout": {
+    "mae": 0.215175,
+    "mse": 0.071789,
+    "mean_actual_j": 0.183843,
+    "mean_regret": 0.084794,
+    "oracle_match_acc": 0.7361,
+    "unique_acc": 0.6304,
+    "tied_acc": 0.9231,
+    "sel_dist": {
+      "round-robin": 19,
+      "fcfs": 25,
+      "max-min": 21,
+      "min-min": 6,
+      "heft": 1
+    }
+  },
+  "huber_nn_holdout": [
+    {
+      "seed": 42,
+      "mae": 0.16183,
+      "mse": 0.056948,
+      "mean_actual_j": 0.205759,
+      "mean_regret": 0.10671,
+      "oracle_match_acc": 0.7083,
+      "unique_acc": 0.5652,
+      "tied_acc": 0.9615,
+      "sel_dist": {
+        "heft": 11,
+        "round-robin": 8,
+        "fcfs": 21,
+        "max-min": 20,
+        "min-min": 12
+      }
+    },
+    {
+      "seed": 123,
+      "mae": 0.166879,
+      "mse": 0.060139,
+      "mean_actual_j": 0.231553,
+      "mean_regret": 0.132504,
+      "oracle_match_acc": 0.6667,
+      "unique_acc": 0.5,
+      "tied_acc": 0.9615,
+      "sel_dist": {
+        "min-min": 10,
+        "round-robin": 16,
+        "max-min": 22,
+        "fcfs": 22,
+        "heft": 2
+      }
+    },
+    {
+      "seed": 2026,
+      "mae": 0.160314,
+      "mse": 0.055402,
+      "mean_actual_j": 0.19488,
+      "mean_regret": 0.095831,
+      "oracle_match_acc": 0.7222,
+      "unique_acc": 0.587,
+      "tied_acc": 0.9615,
+      "sel_dist": {
+        "fcfs": 26,
+        "round-robin": 17,
+        "max-min": 21,
+        "min-min": 7,
+        "heft": 1
+      }
+    }
+  ],
+  "hybrid_nn_holdout": [
+    {
+      "seed": 42,
+      "val_regret": 0.024335,
+      "duration_s": 4.231,
+      "vram_mb": 17.35,
+      "mae": 0.190385,
+      "mse": 0.06246,
+      "mean_actual_j": 0.206786,
+      "mean_regret": 0.107737,
+      "oracle_match_acc": 0.7083,
+      "unique_acc": 0.5435,
+      "tied_acc": 1.0,
+      "sel_dist": {
+        "heft": 7,
+        "round-robin": 8,
+        "max-min": 19,
+        "fcfs": 24,
+        "min-min": 14
+      }
+    },
+    {
+      "seed": 123,
+      "val_regret": 0.019169,
+      "duration_s": 3.973,
+      "vram_mb": 17.36,
+      "mae": 0.217851,
+      "mse": 0.079143,
+      "mean_actual_j": 0.215498,
+      "mean_regret": 0.116449,
+      "oracle_match_acc": 0.6667,
+      "unique_acc": 0.5,
+      "tied_acc": 0.9615,
+      "sel_dist": {
+        "round-robin": 20,
+        "max-min": 24,
+        "fcfs": 22,
+        "min-min": 5,
+        "heft": 1
+      }
+    },
+    {
+      "seed": 2026,
+      "val_regret": 0.026348,
+      "duration_s": 5.707,
+      "vram_mb": 17.36,
+      "mae": 0.312211,
+      "mse": 0.162304,
+      "mean_actual_j": 0.218988,
+      "mean_regret": 0.119939,
+      "oracle_match_acc": 0.6944,
+      "unique_acc": 0.5217,
+      "tied_acc": 1.0,
+      "sel_dist": {
+        "round-robin": 13,
+        "max-min": 18,
+        "fcfs": 26,
+        "heft": 3,
+        "min-min": 12
+      }
+    }
+  ]
+}

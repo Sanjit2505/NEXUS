@@ -1,0 +1,32 @@
+{
+  "total_scenarios": 432,
+  "train_rows": 302,
+  "validation_rows": 65,
+  "test_rows": 65,
+  "feature_schema": [
+    "contention_code",
+    "worker_profile_code",
+    "num_tasks",
+    "num_workers",
+    "total_cpu_capacity",
+    "total_mem_capacity",
+    "cpu_capacity_std",
+    "network_mbps_std",
+    "total_est_duration_s",
+    "mean_est_duration_s",
+    "max_est_duration_s",
+    "total_cpu_demand",
+    "mean_cpu_demand",
+    "total_mem_demand",
+    "dep_ratio",
+    "ready_at_start",
+    "workload_to_capacity_ratio",
+    "arrival_span_s"
+  ],
+  "class_distribution": {
+    "fcfs": 417,
+    "min-min": 8,
+    "max-min": 7
+  },
+  "tie_percentage": 97.92
+}

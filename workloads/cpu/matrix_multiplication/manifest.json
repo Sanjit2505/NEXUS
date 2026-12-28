@@ -1,0 +1,15 @@
+{
+  "workload_id": "matrix_multiplication",
+  "workload_name": "Matrix Multiplication",
+  "version": "1.0.0",
+  "description": "2x2 integer matrix multiplication CPU workload",
+  "supported_operating_systems": ["Windows", "Linux"],
+  "supported_architectures": ["x86_64"],
+  "executable_path": "windows-x86_64/executable.exe",
+  "executable_sha256": "79648aa278f97d505289a872a6fa6c71ec4ae949be8cffe188d2e67faf4cd738",
+  "input_files": ["inputs/matrix_a.txt"],
+  "total_size_bytes": 131080,
+  "cpu_cores_required": 1,
+  "ram_mb_required": 256,
+  "gpu_required": null
+}

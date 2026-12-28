@@ -1,0 +1,10 @@
+{
+  "input_dim": 8,
+  "hidden": [
+    64,
+    32
+  ],
+  "num_classes": 5,
+  "device": "cpu",
+  "seed": 42
+}

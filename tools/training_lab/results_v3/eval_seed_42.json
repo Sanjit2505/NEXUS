@@ -1,0 +1,34 @@
+{
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "duration_s": 8.064,
+  "peak_vram_mb": 17.35,
+  "seed": 42,
+  "always_heft": {
+    "mae": 0.58523,
+    "mse": 0.659211,
+    "mean_actual_j": 0.448626,
+    "mean_regret": 0.339961,
+    "oracle_match_acc": 0.4154
+  },
+  "always_min_min": {
+    "mae": 0.58523,
+    "mse": 0.630692,
+    "mean_actual_j": 0.37733,
+    "mean_regret": 0.268666,
+    "oracle_match_acc": 0.5385
+  },
+  "ridge_baseline": {
+    "mae": 0.227005,
+    "mse": 0.075776,
+    "mean_actual_j": 0.185987,
+    "mean_regret": 0.077323,
+    "oracle_match_acc": 0.7846
+  },
+  "nn_rtx4050": {
+    "mae": 0.166421,
+    "mse": 0.064307,
+    "mean_actual_j": 0.219356,
+    "mean_regret": 0.110692,
+    "oracle_match_acc": 0.7077
+  }
+}

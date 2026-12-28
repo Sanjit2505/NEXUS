@@ -1,0 +1,17 @@
+[package]
+name = "nexus-simulator"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "nexus-sim"
+path = "src/main.rs"
+
+[dependencies]
+nexus-scheduler = { path = "../nexus-scheduler" }
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+clap.workspace = true
+arrow = "54"
+parquet = "54"

@@ -1,0 +1,38 @@
+{
+  "checkpoint_path": "D:\\nexus\\tools\\training_lab\\results_v4\\nn_v4_seed_2026.pt",
+  "checkpoint_sha256": "f6979e49ac6da84cfd68b70fd25f07e8ac55570a9ae3c375cadbd21b3ed2cf95",
+  "onnx_path": "D:\\nexus\\tools\\training_lab\\deployment_v4\\meta_scheduler_v4.onnx",
+  "onnx_size_bytes": 14673,
+  "opset_version": 17,
+  "input_features": [
+    "contention_code",
+    "worker_profile_code",
+    "num_tasks",
+    "num_workers",
+    "total_cpu_capacity",
+    "total_mem_capacity",
+    "cpu_capacity_std",
+    "network_mbps_std",
+    "total_est_duration_s",
+    "mean_est_duration_s",
+    "max_est_duration_s",
+    "total_cpu_demand",
+    "mean_cpu_demand",
+    "total_mem_demand",
+    "dep_ratio",
+    "ready_at_start",
+    "workload_to_capacity_ratio",
+    "arrival_span_s"
+  ],
+  "output_algorithms": [
+    "fcfs",
+    "round-robin",
+    "min-min",
+    "max-min",
+    "heft"
+  ],
+  "validation_rows_checked": 384,
+  "max_abs_diff": 1.1920928955078125e-07,
+  "mean_abs_diff": 1.58421844531631e-08,
+  "argmin_agreement": 1.0
+}
