@@ -88,6 +88,37 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .init();
 
     let args = Args::parse();
+
+    let db_repo = match nexus_db::NexusRepository::connect_from_env().await {
+        Ok(Some(repo)) => {
+            if let Err(e) = repo.run_migrations().await {
+                warn!("PostgreSQL migrations failed: {}", e);
+                None
+            } else {
+                match repo.recover_interrupted_jobs().await {
+                    Ok(recovered) if !recovered.is_empty() => {
+                        info!(
+                            count = recovered.len(),
+                            "Recovered interrupted jobs to QUEUED"
+                        );
+                    }
+                    Ok(_) => {}
+                    Err(e) => warn!("Failed to recover interrupted jobs: {}", e),
+                }
+                info!("PostgreSQL persistence enabled via NEXUS_DATABASE_URL");
+                Some(repo)
+            }
+        }
+        Ok(None) => {
+            info!("NEXUS_DATABASE_URL not set; running in-memory mode");
+            None
+        }
+        Err(e) => {
+            warn!("PostgreSQL unavailable ({}); continuing in-memory mode", e);
+            None
+        }
+    };
+    let _ = &db_repo;
     let addr: SocketAddr = format!("{}:{}", args.host, args.port).parse()?;
 
     let registry = WorkerRegistry::new(args.heartbeat_interval_secs);

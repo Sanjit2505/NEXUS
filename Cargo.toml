@@ -6,6 +6,7 @@ members = [
     "crates/nexus-container-runtime",
     "crates/nexus-scheduler",
     "crates/nexus-simulator",
+    "crates/nexus-db",
     "crates/nexus-master",
     "crates/nexus-worker",
 ]

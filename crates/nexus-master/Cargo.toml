@@ -11,6 +11,7 @@ path = "src/main.rs"
 nexus-proto = { path = "../nexus-proto" }
 nexus-transfer = { path = "../nexus-transfer" }
 nexus-scheduler = { path = "../nexus-scheduler" }
+nexus-db = { path = "../nexus-db" }
 tokio.workspace = true
 tokio-stream = "0.1"
 tonic.workspace = true
